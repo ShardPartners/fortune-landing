@@ -60,6 +60,26 @@ p { margin: 0; }
 .btn:active { transform: translateY(1px); }
 .link { font-size: 16px; font-weight: 600; color: var(--cream); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(243, 236, 226, .45); }
 .link:hover { text-decoration-color: var(--cream); }
+button.link { background: none; border: 0; padding: 0; cursor: pointer; }
+
+/* Waitlist dialog */
+.wl { width: min(480px, calc(100% - 32px)); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: #141112; color: var(--cream); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.wl::backdrop { background: rgba(12, 10, 11, .78); }
+.wl-in { position: relative; display: grid; gap: 18px; padding: 40px 36px 36px; }
+.wl h2 { font-size: 32px; line-height: 1.1; }
+.wl p { color: var(--cream-2); font-size: 16px; }
+.wl .note { font-size: 13px; color: var(--cream-3); }
+.wl .x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: none; color: var(--cream-2); font-size: 24px; line-height: 1; cursor: pointer; border-radius: 50%; }
+.wl .x:hover { color: var(--cream); }
+.wl form { display: grid; gap: 14px; margin-top: 6px; }
+.wl label { font-size: 14px; color: var(--cream-2); }
+.wl input { height: 52px; background: none; border: 0; border-bottom: 1.5px solid rgba(243, 236, 226, .4); border-radius: 0; color: var(--cream); font: inherit; font-size: 20px; font-weight: 600; padding: 0 2px; }
+.wl input:focus { outline: none; border-bottom-color: var(--cream); }
+.wl input[aria-invalid="true"] { border-bottom-color: #e0685d; }
+.wl .err { font-size: 14px; color: #ef8a80; }
+.wl .btn { width: 100%; margin-top: 6px; }
+.wl .seal { width: 52px; height: 52px; border-radius: 50%; background: var(--seal); display: grid; place-items: center; }
+.wl .seal svg { width: 24px; height: 24px; }
 
 /* Header */
 header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--ink); border-bottom: 1px solid transparent; transition: border-color .2s; }
@@ -219,7 +239,7 @@ blockquote { margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; le
 .frow input:focus { outline: none; border-bottom-color: var(--cream); }
 .finder .note { font-size: 14px; color: var(--cream-3); }
 .result p { font-size: 19px; font-weight: 700; }
-.result a { display: inline-block; margin-top: 6px; }
+.result a, .result .link { display: inline-block; margin-top: 6px; }
 .result.err p { font-size: 16px; font-weight: 500; color: var(--cream-2); }
 .g-card { grid-column: 7 / span 6; margin: 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 32px; align-items: end; }
 .deck { position: relative; width: 340px; height: 455px; perspective: 1600px; }
@@ -348,7 +368,7 @@ footer a:hover { color: var(--cream); }
     </nav>
     <div class="hr">
       <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button><button type="button" id="lang-ko" data-lang="ko" aria-pressed="false">한국어</button></div>
-      <a class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener" data-i18n="nav.cta">Get the app</a>
+      <button class="btn" type="button" data-waitlist data-i18n="nav.cta">Join the waitlist</button>
     </div>
   </div>
 </header>
@@ -360,10 +380,10 @@ footer a:hover { color: var(--cream); }
         <h1 id="h1" data-i18n="hero.h1">Your face, read by AI.</h1>
         <p class="lede" data-i18n="hero.p">KLOVER looks at one photo of your face the way Korean face readers have for centuries, then reads it against your birth chart. You get one reading in plain words, in about a minute.</p>
         <div class="actions">
-          <a class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener" data-i18n="hero.cta">Get KLOVER on Google Play</a>
+          <button class="btn" type="button" data-waitlist data-i18n="hero.cta">Join the waitlist</button>
           <a class="link" href="#method" data-i18n="hero.link">How a reading is made</a>
         </div>
-        <p class="free" data-i18n="hero.free">Free. No sign-up, no name.</p>
+        <p class="free" data-i18n="hero.free">Launching soon. Free, no account needed.</p>
       </div>
       <figure class="plate">
         <svg class="chart" id="chart" viewBox="0 0 560 520" role="img" aria-labelledby="fig1">
@@ -490,7 +510,7 @@ footer a:hover { color: var(--cream); }
           <figure class="shot"><div class="phone rp"><div class="scr"><img src="img/app-soulmate.jpg" width="522" height="1100" loading="lazy" alt="KLOVER app soulmate screen showing metal and earth energies under the title The Grounded One"></div></div><figcaption><strong data-i18n="a.r3t">Your soulmate</strong><span data-i18n="a.r3">The element that balances yours, and why.</span></figcaption></figure>
         </div>
       </div>
-      <div class="after"><a class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener" data-i18n="hero.cta">Get KLOVER on Google Play</a></div>
+      <div class="after"><button class="btn" type="button" data-waitlist data-i18n="hero.cta">Join the waitlist</button></div>
     </div>
   </section>
 
@@ -502,7 +522,7 @@ footer a:hover { color: var(--cream); }
         <form class="finder" id="finder" novalidate>
           <label for="birth" data-i18n="g.l">Your birth date (solar calendar)</label>
           <div class="frow"><input type="date" id="birth" name="birth" min="1900-01-01" required><button class="btn" type="submit" data-i18n="g.b">Find my guardian</button></div>
-          <div class="result" id="result" role="status" aria-live="polite" hidden><p id="result-text"></p><a class="link" id="result-link" href="https://play.google.com/store/apps" target="_blank" rel="noopener" data-i18n="g.r">Read the rest in the app</a></div>
+          <div class="result" id="result" role="status" aria-live="polite" hidden><p id="result-text"></p><button class="link" type="button" id="result-link" data-waitlist data-i18n="g.r">Get the full reading at launch</button></div>
           <p class="note" data-i18n="g.n">Nothing you type here leaves this page.</p>
         </form>
       </div>
@@ -565,13 +585,35 @@ footer a:hover { color: var(--cream); }
     <div class="wrap grid">
       <div class="get-text">
         <h2 id="get-t" data-i18n="get.t">See what your face says.</h2>
-        <p class="lede" data-i18n="get.p">One photo, one birth date, one reading. Free on Google Play.</p>
-        <div class="actions"><a class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener" data-i18n="hero.cta">Get KLOVER on Google Play</a></div>
+        <p class="lede" data-i18n="get.p">One photo, one birth date, one reading. Join the waitlist and we will write when it launches.</p>
+        <div class="actions"><button class="btn" type="button" data-waitlist data-i18n="hero.cta">Join the waitlist</button></div>
       </div>
       <figure class="get-fig"><img src="img/mb-talisman-480.webp" alt="A paper talisman with red seal script hanging in a doorway"><figcaption class="cap" data-i18n="get.c">A talisman from the four pillars screen. Illustration from the KLOVER app.</figcaption></figure>
     </div>
   </section>
 </main>
+
+<dialog class="wl" id="waitlist" aria-labelledby="wl-t">
+  <div class="wl-in" id="wl-form-view">
+    <button class="x" type="button" data-close data-i18n-label="w.x" aria-label="Close">×</button>
+    <h2 id="wl-t" data-i18n="w.t">Join the waitlist</h2>
+    <p data-i18n="w.p">KLOVER isn't out yet. Leave your email and we will write once, when it launches.</p>
+    <form id="wl-form" novalidate>
+      <label for="wl-email" data-i18n="w.l">Email</label>
+      <input type="email" id="wl-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="wl-err">
+      <p class="err" id="wl-err" hidden></p>
+      <button class="btn" type="submit" data-i18n="w.b">Join the waitlist</button>
+    </form>
+    <p class="note" data-i18n="w.n">Only your email. No name, no phone number.</p>
+  </div>
+  <div class="wl-in" id="wl-done-view" hidden>
+    <button class="x" type="button" data-close data-i18n-label="w.x" aria-label="Close">×</button>
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f3ece2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 data-i18n="w.ok" tabindex="-1" id="wl-ok">You're on the list.</h2>
+    <p id="wl-done-text"></p>
+    <button class="btn" type="button" data-close data-i18n="w.c">Close</button>
+  </div>
+</dialog>
 
 <footer>
   <div class="wrap grid">
@@ -605,9 +647,9 @@ footer a:hover { color: var(--cream); }
   ];
   var T = {
     en: {
-      'nav.1':'How it reads','nav.2':'The app','nav.3':'Guardians','nav.4':'At the booth','nav.5':'Team','nav.cta':'Get the app',
+      'nav.1':'How it reads','nav.2':'The app','nav.3':'Guardians','nav.4':'At the booth','nav.5':'Team','nav.cta':'Join the waitlist',
       'hero.h1':'Your face, read by AI.','hero.p':'KLOVER looks at one photo of your face the way Korean face readers have for centuries, then reads it against your birth chart. You get one reading in plain words, in about a minute.',
-      'hero.cta':'Get KLOVER on Google Play','hero.link':'How a reading is made','hero.free':'Free. No sign-up, no name.',
+      'hero.cta':'Join the waitlist','hero.link':'How a reading is made','hero.free':'Launching soon. Free, no account needed.',
       'fig.1':'The thirteen positions down the middle of the face, as drawn in classical face-reading manuals.',
       'illus':'The road to the Myeongbu, the ledger where your guardian is written. Illustration from the KLOVER app.',
       'say':"In Korea a face was never read alone. A reader asked for your birthday too, because the face shows what you were given and the birth chart shows when it moves. KLOVER's model works the same way.",
@@ -631,7 +673,7 @@ footer a:hover { color: var(--cream); }
       'c3.t':'Read it as one','c3.p':'What the face shows and what the chart says, written as a single reading you can share.',
       'c4.t':'Keep coming back','c4.p':'Your guardian, a reading for each day, and the friends you connect in your Myeongbu.',
       'g.t':'And a guardian for the day you were born','g.p':'Every day in the sixty-day cycle carries one of twelve earthly branches, and each branch has a guardian. Yours depends on the day, not the year, so it can differ from your zodiac sign.',
-      'g.l':'Your birth date (solar calendar)','g.b':'Find my guardian','g.r':'Read the rest in the app','g.n':'Nothing you type here leaves this page.',
+      'g.l':'Your birth date (solar calendar)','g.b':'Find my guardian','g.r':'Get the full reading at launch','g.n':'Nothing you type here leaves this page.',
       'g.c':'The keeper of the Myeongbu, before your guardian is written in. Enter a date to turn the card.',
       'b.t':'You can also get read at the booth','b.p1':'While you pose for your four cuts, KLOVER reads your face and prints the reading under the photos.',
       'b.p2':'Scan the QR on the print to open the full reading of the five features. Tap “Add to my Myeongbu” and it stays in the app with everything else.','b.c':'The photo stays in the print.',
@@ -641,15 +683,16 @@ footer a:hover { color: var(--cream); }
       't.t':'Who makes KLOVER','t.p':'KLOVER is built by Nexrail Inc. in Seoul, a small team working across the model, the readings and the app.',
       'co.n':'Company','co.nv':'Nexrail Inc. (주식회사 넥스레일)','co.c':'CEO','co.cv':'Cho Yong-pil','co.f':'Founded','co.fv':'June 2026 · Software development',
       'co.r':'Business registration no.','co.a':'Office','co.av':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul','co.e':'Contact',
-      'get.t':'See what your face says.','get.p':'One photo, one birth date, one reading. Free on Google Play.','get.c':'A talisman from the four pillars screen. Illustration from the KLOVER app.',
+      'get.t':'See what your face says.','get.p':'One photo, one birth date, one reading. Join the waitlist and we will write when it launches.','get.c':'A talisman from the four pillars screen. Illustration from the KLOVER app.',
       'f.1':'AI face reading, read together with your birth chart.','f.3a':'Readings are for fun and are not health or financial advice.','f.3b':'Under 14, please read with a parent or guardian.',
       'f.biz1':'Nexrail Inc. (주식회사 넥스레일) · CEO Cho Yong-pil · Business registration no. 855-81-04458','f.biz2':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea','f.copy':'© 2026 Nexrail Inc.',
+      'w.t':'Join the waitlist','w.p':'KLOVER isn\'t out yet. Leave your email and we will write once, when it launches.','w.l':'Email','w.b':'Join the waitlist','w.n':'Only your email. No name, no phone number.','w.ok':'You\'re on the list.','w.c':'Close','w.x':'Close',
       'f.col':'Set in Schibsted Grotesk and Pretendard, with Noto Serif KR for the hanja. Illustrations from the KLOVER app.'
     },
     ko: {
-      'nav.1':'풀이 방식','nav.2':'앱','nav.3':'수호신','nav.4':'부스','nav.5':'팀','nav.cta':'앱 받기',
+      'nav.1':'풀이 방식','nav.2':'앱','nav.3':'수호신','nav.4':'부스','nav.5':'팀','nav.cta':'사전 등록',
       'hero.h1':'AI가 읽는 내 얼굴','hero.p':'KLOVER는 사진 한 장으로 얼굴을 읽어요. 수백 년 이어진 한국 관상의 방식 그대로요. 그다음 사주와 맞춰 보고, 쉬운 말로 된 풀이 하나를 1분 남짓이면 건네요.',
-      'hero.cta':'Google Play에서 KLOVER 받기','hero.link':'풀이가 만들어지는 과정','hero.free':'무료예요. 가입도 이름도 없어요.',
+      'hero.cta':'사전 등록하기','hero.link':'풀이가 만들어지는 과정','hero.free':'곧 출시돼요. 무료이고, 계정은 필요 없어요.',
       'fig.1':'옛 관상서에 그려진, 얼굴 한가운데의 열세 자리.',
       'illus':'명부로 가는 길. 내 수호신이 적히는 장부가 이 길 끝에 있어요. KLOVER 앱의 일러스트예요.',
       'say':'한국에서 얼굴은 혼자 읽지 않았어요. 관상가는 생일도 함께 물었죠. 얼굴은 타고난 것을, 사주는 그것이 움직이는 때를 보여주니까요. KLOVER의 모델도 똑같이 읽어요.',
@@ -673,7 +716,7 @@ footer a:hover { color: var(--cream); }
       'c3.t':'하나로 읽기','c3.p':'얼굴이 보여주는 것과 사주가 말하는 것을, 공유할 수 있는 풀이 하나로 써 줘요.',
       'c4.t':'자꾸 다시 보게 되는 것','c4.p':'수호신, 날마다의 풀이, 그리고 명부로 이어진 친구들.',
       'g.t':'그리고 태어난 날의 수호신','g.p':'육십갑자로 도는 날마다 열두 지지 중 하나가 붙고, 지지마다 수호신이 있어요. 해가 아니라 날로 정해져서 내 띠와 다를 수 있어요.',
-      'g.l':'태어난 날 (양력)','g.b':'내 수호신 찾기','g.r':'나머지는 앱에서 읽기','g.n':'여기 입력한 내용은 이 페이지 밖으로 나가지 않아요.',
+      'g.l':'태어난 날 (양력)','g.b':'내 수호신 찾기','g.r':'출시되면 전체 풀이 받기','g.n':'여기 입력한 내용은 이 페이지 밖으로 나가지 않아요.',
       'g.c':'수호신이 적히기 전, 명부를 지키는 이. 날짜를 넣으면 카드가 뒤집혀요.',
       'b.t':'부스에서도 읽을 수 있어요','b.p1':'네 컷을 찍는 동안 KLOVER가 얼굴을 읽고, 사진 아래에 풀이를 인쇄해요.',
       'b.p2':'인쇄물의 QR을 찍으면 다섯 부위 전체 풀이가 열려요. 「내 명부에 담기」를 누르면 앱에도 다른 기록과 함께 남아요.','b.c':'사진은 인쇄물에만 남아요.',
@@ -683,9 +726,10 @@ footer a:hover { color: var(--cream); }
       't.t':'KLOVER를 만드는 곳','t.p':'KLOVER는 서울의 주식회사 넥스레일이 만들어요. 모델과 풀이, 그리고 앱을 함께 만드는 작은 팀이에요.',
       'co.n':'회사','co.nv':'주식회사 넥스레일 (Nexrail Inc.)','co.c':'대표','co.cv':'조용필','co.f':'설립','co.fv':'2026년 6월 · 소프트웨어 개발',
       'co.r':'사업자등록번호','co.a':'사무실','co.av':'서울특별시 강남구 선릉로86길 38, 7층 50A호(대치동)','co.e':'문의',
-      'get.t':'내 얼굴이 하는 말을 들어 보세요.','get.p':'사진 한 장, 태어난 날 하나, 풀이 하나. Google Play에서 무료예요.','get.c':'사주 화면의 부적. KLOVER 앱의 일러스트예요.',
+      'get.t':'내 얼굴이 하는 말을 들어 보세요.','get.p':'사진 한 장, 태어난 날 하나, 풀이 하나. 사전 등록하면 출시 소식을 보내 드려요.','get.c':'사주 화면의 부적. KLOVER 앱의 일러스트예요.',
       'f.1':'사주와 함께 읽는 AI 관상.','f.3a':'풀이는 재미로 보는 것이며 건강이나 돈에 대한 조언이 아니에요.','f.3b':'만 14세 미만은 보호자와 함께 봐 주세요.',
       'f.biz1':'주식회사 넥스레일 · 대표 조용필 · 사업자등록번호 855-81-04458','f.biz2':'서울특별시 강남구 선릉로86길 38, 7층 50A호(대치동)','f.copy':'© 2026 주식회사 넥스레일',
+      'w.t':'사전 등록','w.p':'KLOVER는 아직 준비 중이에요. 이메일을 남기면 출시될 때 한 번 알려 드려요.','w.l':'이메일','w.b':'사전 등록하기','w.n':'이메일만 받아요. 이름도 전화번호도 묻지 않아요.','w.ok':'등록됐어요.','w.c':'닫기','w.x':'닫기',
       'f.col':'본문은 Schibsted Grotesk와 Pretendard, 한자는 Noto Serif KR로 짰어요. 일러스트는 KLOVER 앱에서 가져왔어요.'
     }
   };
@@ -774,7 +818,8 @@ footer a:hover { color: var(--cream); }
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     twelve.querySelectorAll('.tw').forEach(function (f) { f.querySelector('.nm').textContent = AN[lang][+f.dataset.b]; });
     TEAM.forEach(function (m) { var v = m[lang]; m.n.h.textContent = v[0]; m.n.r.textContent = v[1]; m.n.p.textContent = v[2]; m.n.img.alt = v[0]; m.links.forEach(function (l) { l.s.textContent = l[lang]; }); });
-    renderT13(); setPos(cur); renderResult();
+    document.querySelectorAll('[data-i18n-label]').forEach(function (n) { var k = n.getAttribute('data-i18n-label'); if (d[k] != null) n.setAttribute('aria-label', d[k]); });
+    renderT13(); setPos(cur); renderResult(); if (typeof wlDoneText === 'function') wlDoneText();
     try { localStorage.setItem('klover-lang', lang); } catch (e) {}
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { applyLang(b.dataset.lang); }); });
@@ -789,6 +834,26 @@ footer a:hover { color: var(--cream); }
     document.getElementById('rear-hz').textContent = BR[found.branch];
     twelve.classList.add('picked'); twelve.querySelectorAll('.tw').forEach(function (f) { f.classList.toggle('on', +f.dataset.b === found.branch); });
     deck.classList.add('found'); renderResult();
+  });
+
+  var wl = document.getElementById('waitlist'), wlForm = document.getElementById('wl-form'), wlEmail = document.getElementById('wl-email'), wlErr = document.getElementById('wl-err');
+  var wlFormView = document.getElementById('wl-form-view'), wlDone = document.getElementById('wl-done-view'), wlSent = null;
+  function wlDoneText() { if (wlSent) document.getElementById('wl-done-text').textContent = lang === 'ko' ? 'KLOVER가 출시되면 ' + wlSent + '로 알려 드릴게요.' : 'We will write to ' + wlSent + ' when KLOVER launches.'; }
+  function wlOpen() {
+    if (!wlSent) { wlFormView.hidden = false; wlDone.hidden = true; wlErr.hidden = true; wlEmail.removeAttribute('aria-invalid'); }
+    if (typeof wl.showModal === 'function') wl.showModal(); else wl.setAttribute('open', '');
+    (wlSent ? document.getElementById('wl-ok') : wlEmail).focus();
+  }
+  function wlClose() { if (typeof wl.close === 'function') wl.close(); else wl.removeAttribute('open'); }
+  document.querySelectorAll('[data-waitlist]').forEach(function (b) { b.addEventListener('click', wlOpen); });
+  wl.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', wlClose); });
+  wl.addEventListener('click', function (e) { if (e.target === wl) wlClose(); });
+  wlEmail.addEventListener('input', function () { wlErr.hidden = true; wlEmail.removeAttribute('aria-invalid'); });
+  wlForm.addEventListener('submit', function (e) {
+    e.preventDefault(); var v = wlEmail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { wlErr.textContent = lang === 'ko' ? '올바른 이메일 주소를 넣어 주세요.' : 'Enter a valid email address.'; wlErr.hidden = false; wlEmail.setAttribute('aria-invalid', 'true'); wlEmail.focus(); return; }
+    var btn = wlForm.querySelector('button[type="submit"]'); btn.disabled = true;
+    setTimeout(function () { wlSent = v; btn.disabled = false; wlDoneText(); wlFormView.hidden = true; wlDone.hidden = false; document.getElementById('wl-ok').focus(); }, 500);
   });
 
   var bar = document.getElementById('top-bar');
