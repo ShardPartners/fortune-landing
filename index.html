@@ -270,12 +270,17 @@ blockquote { margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; le
 .team .head { align-items: end; margin-bottom: 56px; row-gap: 20px; }
 .team h2 { grid-column: 1 / span 6; }
 .team .head .lede { grid-column: 8 / span 5; }
-.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 48px; }
-.mem { margin: 0; display: grid; gap: 16px; align-content: start; }
-.mem img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 24%; filter: grayscale(1) contrast(1.1) brightness(.85); }
-.mem h3 { font-size: 20px; }
-.mem .role { font-size: 14px; color: var(--cream-2); }
-.mem p { font-size: 15px; color: var(--cream-3); margin-top: 8px; }
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; }
+.mem { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: end; }
+.mem img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.05) brightness(.9); }
+.mem figcaption { display: grid; gap: 4px; align-content: end; }
+.mem h3 { font-size: 24px; }
+.mem .role { font-size: 15px; color: var(--cream-2); }
+.mem p { font-size: 15px; color: var(--cream-3); margin-top: 10px; max-width: 22em; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.chip { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(243, 236, 226, .35); color: var(--cream); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; transition: border-color .15s, background .15s; }
+.chip:hover { border-color: var(--cream); background: rgba(243, 236, 226, .06); }
+.chip svg { width: 16px; height: 16px; flex: none; }
 .facts { margin: 88px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; border-bottom: 1px solid var(--line); }
 .facts div { display: grid; gap: 6px; align-content: start; padding: 24px 0 28px; border-top: 1px solid var(--line); }
 .facts dt { font-size: 13px; font-weight: 600; color: var(--cream-3); }
@@ -547,7 +552,7 @@ footer a:hover { color: var(--cream); }
       <div class="people" id="people"></div>
       <dl class="facts">
         <div><dt data-i18n="co.n">Company</dt><dd data-i18n="co.nv">Nexrail Inc. (주식회사 넥스레일)</dd></div>
-        <div><dt data-i18n="co.c">CEO</dt><dd data-i18n="co.cv">Yongpil Cho</dd></div>
+        <div><dt data-i18n="co.c">CEO</dt><dd data-i18n="co.cv">Cho Yong-pil</dd></div>
         <div><dt data-i18n="co.f">Founded</dt><dd data-i18n="co.fv">June 2026 · Software development</dd></div>
         <div><dt data-i18n="co.r">Business registration no.</dt><dd>855-81-04458</dd></div>
         <div><dt data-i18n="co.a">Office</dt><dd data-i18n="co.av">7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul</dd></div>
@@ -573,7 +578,7 @@ footer a:hover { color: var(--cream); }
     <div class="f1"><a class="brand" href="#top"><img src="img/klover-mark.png" alt="">KLOVER</a><p data-i18n="f.1">AI face reading, read together with your birth chart.</p></div>
     <div class="f2"><a href="#method" data-i18n="nav.1">How it reads</a><a href="#app" data-i18n="nav.2">The app</a><a href="#guardians" data-i18n="nav.3">Guardians</a><a href="#booth" data-i18n="nav.4">At the booth</a><a href="#team" data-i18n="nav.5">Team</a></div>
     <div class="f3"><p data-i18n="f.3a">Readings are for fun and are not health or financial advice.</p><p data-i18n="f.3b">Under 14, please read with a parent or guardian.</p></div>
-    <div class="biz"><span data-i18n="f.biz1">Nexrail Inc. (주식회사 넥스레일) · CEO Yongpil Cho · Business registration no. 855-81-04458</span><span data-i18n="f.biz2">7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea</span><a href="mailto:team@klover.org">team@klover.org</a></div>
+    <div class="biz"><span data-i18n="f.biz1">Nexrail Inc. (주식회사 넥스레일) · CEO Cho Yong-pil · Business registration no. 855-81-04458</span><span data-i18n="f.biz2">7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea</span><a href="mailto:team@klover.org">team@klover.org</a></div>
     <div class="colophon"><span data-i18n="f.copy">© 2026 Nexrail Inc.</span><span data-i18n="f.col">Set in Schibsted Grotesk and Pretendard, with Noto Serif KR for the hanja. Illustrations from the KLOVER app.</span></div>
   </div>
 </footer>
@@ -634,11 +639,11 @@ footer a:hover { color: var(--cream); }
       'pr.3t':'The hour stays with you.','pr.3':'Birth time is asked only on the four pillars screen and stays on your device.','pr.4t':'Erase it whenever you like.','pr.4':'Delete your seal any time. The connections go with it.',
       'pr.5t':"It's for fun.",'pr.5':'A reading is not health or financial advice.','pr.6t':'Under 14?','pr.6':'Read it with a parent or guardian.',
       't.t':'Who makes KLOVER','t.p':'KLOVER is built by Nexrail Inc. in Seoul, a small team working across the model, the readings and the app.',
-      'co.n':'Company','co.nv':'Nexrail Inc. (주식회사 넥스레일)','co.c':'CEO','co.cv':'Yongpil Cho','co.f':'Founded','co.fv':'June 2026 · Software development',
+      'co.n':'Company','co.nv':'Nexrail Inc. (주식회사 넥스레일)','co.c':'CEO','co.cv':'Cho Yong-pil','co.f':'Founded','co.fv':'June 2026 · Software development',
       'co.r':'Business registration no.','co.a':'Office','co.av':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul','co.e':'Contact',
       'get.t':'See what your face says.','get.p':'One photo, one birth date, one reading. Free on Google Play.','get.c':'A talisman from the four pillars screen. Illustration from the KLOVER app.',
       'f.1':'AI face reading, read together with your birth chart.','f.3a':'Readings are for fun and are not health or financial advice.','f.3b':'Under 14, please read with a parent or guardian.',
-      'f.biz1':'Nexrail Inc. (주식회사 넥스레일) · CEO Yongpil Cho · Business registration no. 855-81-04458','f.biz2':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea','f.copy':'© 2026 Nexrail Inc.',
+      'f.biz1':'Nexrail Inc. (주식회사 넥스레일) · CEO Cho Yong-pil · Business registration no. 855-81-04458','f.biz2':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea','f.copy':'© 2026 Nexrail Inc.',
       'f.col':'Set in Schibsted Grotesk and Pretendard, with Noto Serif KR for the hanja. Illustrations from the KLOVER app.'
     },
     ko: {
@@ -685,11 +690,15 @@ footer a:hover { color: var(--cream); }
     }
   };
   var TEAM = [
-    { art:'tiger', b:2, en:['Yongpil Cho','CEO','Sets the direction and keeps the promises on this page.'], ko:['조용필','대표','방향을 정하고, 이 페이지의 약속을 지켜요.'] },
-    { art:'dragon', b:4, en:['Taeo Lim','Co-founder, CTO','Builds the face reading model and the math behind the four pillars.'], ko:['임태오','공동창업자, CTO','관상 모델과 사주 계산을 만들어요.'] },
-    { art:'rabbit', b:3, en:['Minji Park','Head of Reading','Turns the old manuals into sentences people actually read.'], ko:['박민지','풀이 총괄','옛 관상서를 사람들이 정말 읽는 문장으로 옮겨요.'] },
-    { art:'horse', b:6, en:['Doyun Seo','Head of Product','Designs every screen, from the scan to the Myeongbu.'], ko:['서도윤','프로덕트 총괄','스캔부터 명부까지 모든 화면을 설계해요.'] }
+    { img:'img/team-cho-yongpil.jpg', en:['Cho Yong-pil','Founder','Founder of Nexrail Inc., the company that makes KLOVER.'], ko:['조용필','창업자','KLOVER를 만드는 주식회사 넥스레일의 창업자예요.'],
+      links:[{ href:'https://www.linkedin.com/in/nexrail26/', icon:'in', en:'LinkedIn', ko:'링크드인' }] },
+    { img:'img/team-lee-hoik.jpg', en:['Lee Ho-ik','Chief Advisor','Founder and CEO of LK Ventures (Life4Cuts).'], ko:['이호익','수석 고문','엘케이벤쳐스(인생네컷)의 창업자이자 대표예요.'],
+      links:[{ href:'https://www.ceopartners.co.kr/news/articleView.html?idxno=14946', icon:'doc', en:'Interview, 월간CEO&', ko:'월간CEO& 인터뷰' }] }
   ];
+  var ICON = {
+    'in': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+    'doc': '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>'
+  };
   var lang = 'en', found = null, cur = 4;
   var NS = 'http://www.w3.org/2000/svg';
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -738,8 +747,10 @@ footer a:hover { color: var(--cream); }
   });
   var people = document.getElementById('people');
   TEAM.forEach(function (m) {
-    var f = el('figure', 'mem'); var img = el('img'); img.src = 'img/mb-guardian-' + m.art + '-896.webp'; img.alt = ''; img.loading = 'lazy'; f.appendChild(img);
-    var c = el('figcaption'); var h = el('h3'); var r = el('div', 'role'); var p = el('p'); c.appendChild(h); c.appendChild(r); c.appendChild(p); f.appendChild(c); people.appendChild(f); m.n = { h: h, r: r, p: p };
+    var f = el('figure', 'mem'); var img = el('img'); img.src = m.img; img.alt = ''; img.loading = 'lazy'; img.width = 512; img.height = 640; f.appendChild(img);
+    var c = el('figcaption'); var h = el('h3'); var r = el('div', 'role'); var p = el('p'); c.appendChild(h); c.appendChild(r); c.appendChild(p);
+    var lk = el('div', 'links'); m.links.forEach(function (l) { var a = el('a', 'chip'); a.href = l.href; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = ICON[l.icon]; l.s = el('span'); a.appendChild(l.s); lk.appendChild(a); }); c.appendChild(lk);
+    f.appendChild(c); people.appendChild(f); m.n = { h: h, r: r, p: p, img: img };
   });
   document.querySelectorAll('svg[data-qr]').forEach(function (s) {
     var seed = +s.dataset.qr, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }, out = [];
@@ -762,7 +773,7 @@ footer a:hover { color: var(--cream); }
     document.querySelectorAll('[data-i18n]').forEach(function (n) { var k = n.getAttribute('data-i18n'); if (d[k] != null) n.textContent = d[k]; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     twelve.querySelectorAll('.tw').forEach(function (f) { f.querySelector('.nm').textContent = AN[lang][+f.dataset.b]; });
-    TEAM.forEach(function (m) { var v = m[lang]; m.n.h.textContent = v[0]; m.n.r.textContent = v[1]; m.n.p.textContent = v[2]; });
+    TEAM.forEach(function (m) { var v = m[lang]; m.n.h.textContent = v[0]; m.n.r.textContent = v[1]; m.n.p.textContent = v[2]; m.n.img.alt = v[0]; m.links.forEach(function (l) { l.s.textContent = l[lang]; }); });
     renderT13(); setPos(cur); renderResult();
     try { localStorage.setItem('klover-lang', lang); } catch (e) {}
   }
