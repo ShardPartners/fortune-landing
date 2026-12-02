@@ -283,14 +283,14 @@ blockquote { margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; le
 .team .head { align-items: end; margin-bottom: 56px; row-gap: 20px; }
 .team h2 { grid-column: 1 / span 6; }
 .team .head .lede { grid-column: 8 / span 5; }
-.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 56px; }
-.mem { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: end; }
-.mem img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.05) brightness(.9); }
-.mem figcaption { display: grid; gap: 4px; align-content: end; }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; row-gap: 56px; }
+.mem { margin: 0; display: grid; gap: 22px; align-content: start; }
+.mem img { width: 100%; max-width: 320px; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.05) brightness(.9); }
+.mem figcaption { display: grid; gap: 4px; align-content: start; }
 .mem h3 { font-size: 24px; }
 .mem .role { font-size: 15px; color: var(--cream-2); }
 .mem p { font-size: 15px; color: var(--cream-3); margin-top: 10px; max-width: 22em; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .chip { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(243, 236, 226, .35); color: var(--cream); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; transition: border-color .15s, background .15s; }
 .chip:hover { border-color: var(--cream); background: rgba(243, 236, 226, .06); }
 .chip svg { width: 16px; height: 16px; flex: none; }
@@ -696,6 +696,8 @@ footer a:hover { color: var(--cream); }
   var TEAM = [
     { img:'img/team-cho-yongpil-v2.jpg', en:['Cho Yong-pil','Founder','Founder of Nexrail Inc., the company that makes KLOVER.'], ko:['조용필','창업자','KLOVER를 만드는 주식회사 넥스레일의 창업자예요.'],
       links:[{ href:'https://www.linkedin.com/in/nexrail26/', icon:'in', en:'LinkedIn', ko:'링크드인' }] },
+    { img:'img/team-kim-hyeonggeun.jpg', en:['Kim Hyeong-geun','CSO','Previously founded PlanX Lab, maker of Invisible Code anti-counterfeit technology.'], ko:['김형근','CSO','위조품 방지 기술 ‘인비지블 코드’를 만든 플랜엑스랩을 창업했어요.'],
+      links:[{ href:'https://www.opinionnews.co.kr/news/articleView.html?idxno=66160', icon:'doc', en:'Interview, 오피니언뉴스', ko:'오피니언뉴스 인터뷰' }] },
     { img:'img/team-lee-hoik.jpg', en:['Lee Ho-ik','Chief Advisor','Founder and CEO of LK Ventures (Life4Cuts).'], ko:['이호익','수석 고문','엘케이벤쳐스(인생네컷)의 창업자이자 대표예요.'],
       links:[{ href:'https://www.ceopartners.co.kr/news/articleView.html?idxno=14946', icon:'doc', en:'Interview, 월간CEO&', ko:'월간CEO& 인터뷰' }] }
   ];
