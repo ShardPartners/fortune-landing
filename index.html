@@ -324,8 +324,11 @@ footer .grid { row-gap: 32px; }
 .f3 { grid-column: 9 / span 4; display: grid; gap: 8px; align-content: start; }
 footer a { color: var(--cream-2); text-decoration: none; }
 footer a:hover { color: var(--cream); }
-.biz { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; }
-.colophon { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 24px; font-size: 13px; }
+.biz { grid-column: 1 / -1; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+.biz div { display: flex; gap: 10px; }
+.biz dt { color: var(--cream-3); white-space: nowrap; }
+.biz dd { margin: 0; color: var(--cream-2); }
+.colophon { grid-column: 1 / -1; font-size: 13px; }
 
 @media (max-width: 1000px) {
   nav { display: none; }
@@ -335,7 +338,7 @@ footer a:hover { color: var(--cream); }
   .real-text, .real-shots { grid-column: 1 / -1; }
   .real-text { max-width: 34em; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .colophon { flex-direction: column; gap: 6px; }
+  .biz div { flex-direction: column; gap: 2px; }
   .twelve { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .g-card { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .runin { columns: 1; }
@@ -620,8 +623,14 @@ footer a:hover { color: var(--cream); }
     <div class="f1"><a class="brand" href="#top"><img src="img/klover-mark.png" alt="">KLOVER</a><p data-i18n="f.1">AI face reading, read together with your birth chart.</p></div>
     <div class="f2"><a href="#method" data-i18n="nav.1">How it reads</a><a href="#app" data-i18n="nav.2">The app</a><a href="#guardians" data-i18n="nav.3">Guardians</a><a href="#booth" data-i18n="nav.4">At the booth</a><a href="#team" data-i18n="nav.5">Team</a></div>
     <div class="f3"><p data-i18n="f.3a">Readings are for fun and are not health or financial advice.</p><p data-i18n="f.3b">Under 14, please read with a parent or guardian.</p></div>
-    <div class="biz"><span data-i18n="f.biz1">Nexrail Inc. (주식회사 넥스레일) · CEO Cho Yong-pil · Business registration no. 855-81-04458</span><span data-i18n="f.biz2">7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea</span><a href="mailto:team@klover.org">team@klover.org</a></div>
-    <div class="colophon"><span data-i18n="f.copy">© 2026 Nexrail Inc.</span><span data-i18n="f.col">Set in Schibsted Grotesk and Pretendard, with Noto Serif KR for the hanja. Illustrations from the KLOVER app.</span></div>
+    <dl class="biz" aria-label="Company information">
+      <div><dt data-i18n="b2.n">Company</dt><dd data-i18n="b2.nv">Nexrail Inc. (주식회사 넥스레일)</dd></div>
+      <div><dt data-i18n="b2.c">CEO</dt><dd data-i18n="b2.cv">Cho Yong-pil</dd></div>
+      <div><dt data-i18n="b2.r">Business registration no.</dt><dd>855-81-04458</dd></div>
+      <div><dt data-i18n="b2.a">Address</dt><dd data-i18n="b2.av">7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea</dd></div>
+      <div><dt data-i18n="b2.e">Email</dt><dd><a href="mailto:team@klover.org">team@klover.org</a></dd></div>
+    </dl>
+    <p class="colophon" data-i18n="f.copy">© 2026 Nexrail Inc. All rights reserved.</p>
   </div>
 </footer>
 
@@ -685,9 +694,8 @@ footer a:hover { color: var(--cream); }
       'co.r':'Business registration no.','co.a':'Office','co.av':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul','co.e':'Contact',
       'get.t':'See what your face says.','get.p':'One photo, one birth date, one reading. Join the waitlist and we will write when it launches.','get.c':'A talisman from the four pillars screen. Illustration from the KLOVER app.',
       'f.1':'AI face reading, read together with your birth chart.','f.3a':'Readings are for fun and are not health or financial advice.','f.3b':'Under 14, please read with a parent or guardian.',
-      'f.biz1':'Nexrail Inc. (주식회사 넥스레일) · CEO Cho Yong-pil · Business registration no. 855-81-04458','f.biz2':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea','f.copy':'© 2026 Nexrail Inc.',
-      'w.t':'Join the waitlist','w.p':'KLOVER isn\'t out yet. Leave your email and we will write once, when it launches.','w.l':'Email','w.b':'Join the waitlist','w.n':'Only your email. No name, no phone number.','w.ok':'You\'re on the list.','w.c':'Close','w.x':'Close',
-      'f.col':'Set in Schibsted Grotesk and Pretendard, with Noto Serif KR for the hanja. Illustrations from the KLOVER app.'
+      'b2.n':'Company','b2.nv':'Nexrail Inc. (주식회사 넥스레일)','b2.c':'CEO','b2.cv':'Cho Yong-pil','b2.r':'Business registration no.','b2.a':'Address','b2.av':'7F 50A, 38 Seolleung-ro 86-gil, Gangnam-gu, Seoul, Republic of Korea','b2.e':'Email','f.copy':'© 2026 Nexrail Inc. All rights reserved.',
+      'w.t':'Join the waitlist','w.p':'KLOVER isn\'t out yet. Leave your email and we will write once, when it launches.','w.l':'Email','w.b':'Join the waitlist','w.n':'Only your email. No name, no phone number.','w.ok':'You\'re on the list.','w.c':'Close','w.x':'Close'
     },
     ko: {
       'nav.1':'풀이 방식','nav.2':'앱','nav.3':'수호신','nav.4':'부스','nav.5':'팀','nav.cta':'사전 등록',
@@ -728,9 +736,8 @@ footer a:hover { color: var(--cream); }
       'co.r':'사업자등록번호','co.a':'사무실','co.av':'서울특별시 강남구 선릉로86길 38, 7층 50A호(대치동)','co.e':'문의',
       'get.t':'내 얼굴이 하는 말을 들어 보세요.','get.p':'사진 한 장, 태어난 날 하나, 풀이 하나. 사전 등록하면 출시 소식을 보내 드려요.','get.c':'사주 화면의 부적. KLOVER 앱의 일러스트예요.',
       'f.1':'사주와 함께 읽는 AI 관상.','f.3a':'풀이는 재미로 보는 것이며 건강이나 돈에 대한 조언이 아니에요.','f.3b':'만 14세 미만은 보호자와 함께 봐 주세요.',
-      'f.biz1':'주식회사 넥스레일 · 대표 조용필 · 사업자등록번호 855-81-04458','f.biz2':'서울특별시 강남구 선릉로86길 38, 7층 50A호(대치동)','f.copy':'© 2026 주식회사 넥스레일',
-      'w.t':'사전 등록','w.p':'KLOVER는 아직 준비 중이에요. 이메일을 남기면 출시될 때 한 번 알려 드려요.','w.l':'이메일','w.b':'사전 등록하기','w.n':'이메일만 받아요. 이름도 전화번호도 묻지 않아요.','w.ok':'등록됐어요.','w.c':'닫기','w.x':'닫기',
-      'f.col':'본문은 Schibsted Grotesk와 Pretendard, 한자는 Noto Serif KR로 짰어요. 일러스트는 KLOVER 앱에서 가져왔어요.'
+      'b2.n':'상호','b2.nv':'주식회사 넥스레일','b2.c':'대표','b2.cv':'조용필','b2.r':'사업자등록번호','b2.a':'주소','b2.av':'서울특별시 강남구 선릉로86길 38, 7층 50A호(대치동)','b2.e':'이메일','f.copy':'© 2026 주식회사 넥스레일. All rights reserved.',
+      'w.t':'사전 등록','w.p':'KLOVER는 아직 준비 중이에요. 이메일을 남기면 출시될 때 한 번 알려 드려요.','w.l':'이메일','w.b':'사전 등록하기','w.n':'이메일만 받아요. 이름도 전화번호도 묻지 않아요.','w.ok':'등록됐어요.','w.c':'닫기','w.x':'닫기'
     }
   };
   var TEAM = [
