@@ -277,16 +277,9 @@ blockquote { margin: 0; font-size: 21px; line-height: 1.45; font-weight: 600; le
 .b-text { grid-column: 7 / span 5; display: grid; gap: 24px; }
 .b-text p { font-size: 18px; color: var(--cream-2); }
 
-/* Promises */
-.prom { padding-block: 128px 128px; background: #141112; }
-.prom .grid { row-gap: 40px; }
-.prom h2 { grid-column: 1 / span 4; }
-.runin { grid-column: 6 / span 7; columns: 2; column-gap: 48px; }
-.runin p { break-inside: avoid; margin-bottom: 24px; font-size: 17px; color: var(--cream-2); }
-.runin p b { color: var(--cream); font-weight: 700; }
 
 /* Team */
-.team { padding-block: 144px 128px; }
+.team { padding-block: 144px 128px; border-top: 1px solid var(--line); }
 .team .head { align-items: end; margin-bottom: 56px; row-gap: 20px; }
 .team h2 { grid-column: 1 / span 6; }
 .team .head .lede { grid-column: 8 / span 5; }
@@ -326,7 +319,7 @@ footer a:hover { color: var(--cream); }
 
 @media (max-width: 1000px) {
   nav { display: none; }
-  .hero-text, .plate, .say p, .method h2, .method .head .lede, .app h2, .app .head .lede, .g-text, .g-card, .strips, .b-text, .prom h2, .runin, .team h2, .team .head .lede, .get-text, .get-fig, .f1, .f2, .f3 { grid-column: 1 / -1; }
+  .hero-text, .plate, .say p, .method h2, .method .head .lede, .app h2, .app .head .lede, .g-text, .g-card, .strips, .b-text, .team h2, .team .head .lede, .get-text, .get-fig, .f1, .f2, .f3 { grid-column: 1 / -1; }
   .cols { grid-template-columns: minmax(0, 1fr); }
   .screens, .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .real-text, .real-shots { grid-column: 1 / -1; }
@@ -334,7 +327,6 @@ footer a:hover { color: var(--cream); }
   .biz div { flex-direction: column; gap: 2px; }
   .twelve { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .g-card { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
-  .runin { columns: 1; }
 }
 @media (max-width: 560px) {
   header .btn { display: none; }
@@ -548,20 +540,6 @@ footer a:hover { color: var(--cream); }
     </div>
   </section>
 
-  <section class="prom" id="promises" aria-labelledby="p-t">
-    <div class="wrap grid">
-      <h2 id="p-t" data-i18n="pr.t">What we don't ask for</h2>
-      <div class="runin">
-        <p><b data-i18n="pr.1t">No account.</b> <span data-i18n="pr.1">We never ask for your name or your phone number.</span></p>
-        <p><b data-i18n="pr.2t">Two characters, not your birthday.</b> <span data-i18n="pr.2">Your birth date isn't stored as is. Only the two characters used in the calculation stay.</span></p>
-        <p><b data-i18n="pr.3t">The hour stays with you.</b> <span data-i18n="pr.3">Birth time is asked only on the four pillars screen and stays on your device.</span></p>
-        <p><b data-i18n="pr.4t">Erase it whenever you like.</b> <span data-i18n="pr.4">Delete your seal any time. The connections go with it.</span></p>
-        <p><b data-i18n="pr.5t">It's for fun.</b> <span data-i18n="pr.5">A reading is not health or financial advice.</span></p>
-        <p><b data-i18n="pr.6t">Under 14?</b> <span data-i18n="pr.6">Read it with a parent or guardian.</span></p>
-      </div>
-    </div>
-  </section>
-
   <section class="team" id="team" aria-labelledby="t-t">
     <div class="wrap">
       <div class="grid head"><h2 id="t-t" data-i18n="t.t">Who makes KLOVER</h2><p class="lede" data-i18n="t.p">KLOVER is built by Nexrail Inc. in Seoul, a small team working across the model, the readings and the app.</p></div>
@@ -671,9 +649,6 @@ footer a:hover { color: var(--cream); }
       'g.c':'The keeper of the Myeongbu, before your guardian is written in. Enter a date to turn the card.',
       'b.t':'You can also get read at the booth','b.p1':'While you pose for your four cuts, KLOVER reads your face and prints the reading under the photos.',
       'b.p2':'Scan the QR on the print to open the full reading of the five features. Tap “Add to my Myeongbu” and it stays in the app with everything else.','b.c':'The photo stays in the print.',
-      'pr.t':"What we don't ask for",'pr.1t':'No account.','pr.1':'We never ask for your name or your phone number.','pr.2t':'Two characters, not your birthday.','pr.2':"Your birth date isn't stored as is. Only the two characters used in the calculation stay.",
-      'pr.3t':'The hour stays with you.','pr.3':'Birth time is asked only on the four pillars screen and stays on your device.','pr.4t':'Erase it whenever you like.','pr.4':'Delete your seal any time. The connections go with it.',
-      'pr.5t':"It's for fun.",'pr.5':'A reading is not health or financial advice.','pr.6t':'Under 14?','pr.6':'Read it with a parent or guardian.',
       't.t':'Who makes KLOVER','t.p':'KLOVER is built by Nexrail Inc. in Seoul, a small team working across the model, the readings and the app.',
       'get.t':'See what your face says.','get.p':'One photo, one birth date, one reading. Join the waitlist and we will write when it launches.','get.c':'A talisman from the four pillars screen. Illustration from the KLOVER app.',
       'f.1':'AI face reading, read together with your birth chart.','f.3a':'Readings are for fun and are not health or financial advice.','f.3b':'Under 14, please read with a parent or guardian.',
@@ -711,9 +686,6 @@ footer a:hover { color: var(--cream); }
       'g.c':'수호신이 적히기 전, 명부를 지키는 이. 날짜를 넣으면 카드가 뒤집혀요.',
       'b.t':'부스에서도 읽을 수 있어요','b.p1':'네 컷을 찍는 동안 KLOVER가 얼굴을 읽고, 사진 아래에 풀이를 인쇄해요.',
       'b.p2':'인쇄물의 QR을 찍으면 다섯 부위 전체 풀이가 열려요. 「내 명부에 담기」를 누르면 앱에도 다른 기록과 함께 남아요.','b.c':'사진은 인쇄물에만 남아요.',
-      'pr.t':'묻지 않는 것','pr.1t':'계정이 없어요.','pr.1':'이름도 전화번호도 묻지 않아요.','pr.2t':'생일 대신 두 글자만.','pr.2':'태어난 날은 그대로 두지 않아요. 셈에 쓰는 두 글자만 남겨요.',
-      'pr.3t':'시각은 내 기기에.','pr.3':'태어난 시각은 사주 화면에서만 묻고, 이 기기에만 남아요.','pr.4t':'언제든 지워요.','pr.4':'만든 도장은 언제든 지울 수 있어요. 이어진 것도 함께 사라져요.',
-      'pr.5t':'재미로 보는 풀이예요.','pr.5':'건강이나 돈에 대한 조언이 아니에요.','pr.6t':'만 14세 미만이라면,','pr.6':'보호자와 함께 봐 주세요.',
       't.t':'KLOVER를 만드는 곳','t.p':'KLOVER는 서울의 주식회사 넥스레일이 만들어요. 모델과 풀이, 그리고 앱을 함께 만드는 작은 팀이에요.',
       'get.t':'내 얼굴이 하는 말을 들어 보세요.','get.p':'사진 한 장, 태어난 날 하나, 풀이 하나. 사전 등록하면 출시 소식을 보내 드려요.','get.c':'사주 화면의 부적. KLOVER 앱의 일러스트예요.',
       'f.1':'사주와 함께 읽는 AI 관상.','f.3a':'풀이는 재미로 보는 것이며 건강이나 돈에 대한 조언이 아니에요.','f.3b':'만 14세 미만은 보호자와 함께 봐 주세요.',
