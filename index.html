@@ -493,8 +493,8 @@ footer a:hover { color: var(--cream); }
           <p data-i18n="a.rp">Captured from our current test build on a phone. The app runs in Korean and English.</p>
         </div>
         <div class="real-shots">
-          <figure class="shot"><div class="phone rp"><div class="scr"><img src="img/app-ask.jpg" width="522" height="1100" loading="lazy" alt="KLOVER app screen titled Ask anything, with suggested questions about love, work and friends"></div></div><figcaption><strong data-i18n="a.r1t">Ask anything</strong><span data-i18n="a.r1">The AI answers from your own face, palm and birth chart readings.</span></figcaption></figure>
-          <figure class="shot"><div class="phone rp"><div class="scr"><img src="img/app-chart.jpg" width="522" height="1100" loading="lazy" alt="KLOVER app birth chart tab showing the dog as the user's animal with a plain-language description"></div></div><figcaption><strong data-i18n="a.r2t">Your birth chart</strong><span data-i18n="a.r2">This year and your animal, read in plain words.</span></figcaption></figure>
+          <figure class="shot"><div class="phone rp"><div class="scr"><img src="img/app-ask-en.jpg" data-en="img/app-ask-en.jpg" data-ko="img/app-ask.jpg" width="522" height="1100" loading="lazy" alt="KLOVER app screen titled Ask anything, with suggested questions about love, work and friends"></div></div><figcaption><strong data-i18n="a.r1t">Ask anything</strong><span data-i18n="a.r1">The AI answers from your own face, palm and birth chart readings.</span></figcaption></figure>
+          <figure class="shot"><div class="phone rp"><div class="scr"><img src="img/app-chart-en.jpg" data-en="img/app-chart-en.jpg" data-ko="img/app-chart.jpg" width="522" height="1100" loading="lazy" alt="KLOVER app birth chart tab showing the dog as the user's animal with a plain-language description"></div></div><figcaption><strong data-i18n="a.r2t">Your birth chart</strong><span data-i18n="a.r2">This year and your animal, read in plain words.</span></figcaption></figure>
           <figure class="shot"><div class="phone rp"><div class="scr"><img src="img/app-soulmate.jpg" width="522" height="1100" loading="lazy" alt="KLOVER app soulmate screen showing metal and earth energies under the title The Grounded One"></div></div><figcaption><strong data-i18n="a.r3t">Your soulmate</strong><span data-i18n="a.r3">The element that balances yours, and why.</span></figcaption></figure>
         </div>
       </div>
@@ -781,6 +781,7 @@ footer a:hover { color: var(--cream); }
     twelve.querySelectorAll('.tw').forEach(function (f) { f.querySelector('.nm').textContent = AN[lang][+f.dataset.b]; });
     TEAM.forEach(function (m) { var v = m[lang]; m.n.h.textContent = v[0]; m.n.r.textContent = v[1]; m.n.p.textContent = v[2]; m.n.img.alt = v[0]; m.links.forEach(function (l) { l.s.textContent = l[lang]; }); });
     document.querySelectorAll('[data-i18n-label]').forEach(function (n) { var k = n.getAttribute('data-i18n-label'); if (d[k] != null) n.setAttribute('aria-label', d[k]); });
+    document.querySelectorAll('img[data-ko]').forEach(function (i) { var s = i.getAttribute('data-' + lang); if (i.getAttribute('src') !== s) i.setAttribute('src', s); });
     renderT13(); setPos(cur); renderResult(); if (typeof wlDoneText === 'function') wlDoneText();
     try { localStorage.setItem('klover-lang', lang); } catch (e) {}
   }
